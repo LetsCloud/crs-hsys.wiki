@@ -46,7 +46,8 @@ public class CsrfSecurityRequestMatcher implements RequestMatcher {
     }
 }
 ```
-
+### SPA alkalmazás REST adatkommunikációjának CSRF védelme
+Természetesen a kliens oldali GWTP Rest Dispatch kommunikációs könyvtár rendelkezik beépített CSRF védelemmel, de mivel  
 
  
  
