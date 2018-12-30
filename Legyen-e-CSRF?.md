@@ -12,14 +12,42 @@ A döntés a Spring Security és kliens oldali [GWTP Rest Dispatch](https://dev.
 ```
 REST kommunikációs problémák jelentkeztek.
 
-### A POST típusú kérések 403-s HTTP hibára futottak szerver oldalon
-A [403-s HTTP hiba](https://en.wikipedia.org/wiki/HTTP_403) azt jelenti, hogy a szerver olvasta a kérést, de valamilyen hiányosság miatt nem teljesíti azt. Jelen esetben a szerver és a kliens oldal közötti CSRF token meg nem értése okozta a hiányosságot.
-
-A CSRF védelem a munkamenet létrehozásakor a szerver által generált és a kliensek részére megküldött CSRF token a POST, PUT, PATCH és DELETE típusú HTTP kérések fejlécében történő visszaküldésével valósul meg. Ezért először a hagyományos WEB oldalakba építettem a CSRF token visszaküldését biztosító input HTML elemet.
+## POST típusú HTTP kérés esetén 403-s hiba
+A [403-s hiba](https://en.wikipedia.org/wiki/HTTP_403) azt jelenti, hogy a szerver olvasta a kérést, de valamilyen hiányosság miatt nem teljesíti azt. Jelen esetben a szerver és a kliens oldal közötti CSRF token meg nem értése okozta a hiányosságot.
+### Hagyományos WEB oldal CSRF védelme
+A CSRF védelem a munkamenet létrehozásakor a szerver által generált és a kliensek részére megküldött CSRF token a POST, PUT, PATCH és DELETE típusú HTTP kérések fejlécében történő visszaküldésével valósul meg. Ezért először a [hagyományos WEB oldalakba építettem be a CSRF token visszaküldését biztosító input HTML elemet](https://www.baeldung.com/csrf-thymeleaf-with-spring-security).
 ```HTML
 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 ```
+> Nem csak a védett, hanem a nyilvános oldalakat (pld. login) is kell CSRF védeni, kivéve a logout. 
+### Logout oldal CSRF védelmének mellőzése
+Azonban a logout oldal virtuálisan létezik, nincs HTML nézete, ezért a CSRF token küldése sem építhető be. Így azt mellőzni kell a CSRF token ellenőrzés alkalmával, egyébként logout alkalmával jön a 403-s hiba. Ennek módja a csrfSecurityRequestMatcher alkalmazása
+```XML
+<http>
+   <!-- ... -->
+   <csrf token-repository-ref="tokenRepository"
+      request-matcher-ref="csrfSecurityRequestMatcher" />
+</http>
 
-  
+<beans:bean id="csrfSecurityRequestMatcher"
+   class="io.crs.hsys.server.security.CsrfSecurityRequestMatcher" />
+```
+```java
+public class CsrfSecurityRequestMatcher implements RequestMatcher {
+    private Pattern allowedMethods = Pattern.compile("^(GET|POST|HEAD|TRACE|OPTIONS)$");
+    private RegexRequestMatcher unprotectedMatcher = new RegexRequestMatcher("/logout", null);
+
+    @Override
+    public boolean matches(HttpServletRequest request) {
+        if(allowedMethods.matcher(request.getMethod()).matches()){
+            return false;
+        }
+        return !unprotectedMatcher.matches(request);
+    }
+}
+```
+
+
+ 
  
 
