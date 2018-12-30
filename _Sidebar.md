@@ -5,3 +5,4 @@
 * Problémák és megoldások
   * [[Legyen e CSRF?]]
   * [[SPA logout]]
+  * [[Login után service-worker.js töltődik be]]
