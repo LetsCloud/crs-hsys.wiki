@@ -12,6 +12,6 @@ A döntés a Spring Security és kliens oldali [GWTP Rest Dispatch](https://dev.
 REST kommunikációs problémák jelentkeztek.
 
 ### A POST típusú kérések 403-s HTTP hibára futottak szerver oldalon
-A [403-s HTTP hiba](https://en.wikipedia.org/wiki/HTTP_403) azt jelenti, hogy a szerver olvasta a kérést, de valamilyen hiányosság miatt nem teljesíti azt.
+A [403-s HTTP hiba](https://en.wikipedia.org/wiki/HTTP_403) azt jelenti, hogy a szerver olvasta a kérést, de valamilyen hiányosság miatt nem teljesíti azt. Jelen esetben a szerver és a kliens oldal közötti CSRF kód meg nem értés okozta a hiányosságot.
  
 
