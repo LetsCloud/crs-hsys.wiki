@@ -2,5 +2,15 @@ A kliens oldal többnyire [SPA](https://en.wikipedia.org/wiki/Single-page_applic
 
 Mivel az előfizetők regisztrációja hagyományos WEB alkalmazás ([MPA](https://medium.com/@NeotericEU/single-page-application-vs-multiple-page-application-2591588efe58)) úgy döntöttem, hogy legyen CSRF védelem.
 
-A Spring Security CSRF beállítást követően kiderült
+A döntés a Spring Security és kliens oldali [GWTP Rest Dispatch](https://dev.arcbees.com/gwtp/communication/) kommunikációs könyvtár mélyebb megismerését vonta magával. Ugyanis a Spring Security egyűszerű XML config beállítását követőn
+
+```XML
+<http>
+   <csrf />
+</http>
+```
+REST kommunikációs problémák jelentkeztek.
+
+## A POST típusú kérések 403-s HTTP hibára futottak szerver oldalon
+ 
 
