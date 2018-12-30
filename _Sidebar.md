@@ -2,6 +2,7 @@
 * Szerver oldal
   * Autentikáció
 * Kliens oldal
+* [[FCM integráció]]
 * Problémák és megoldások
   * [[Legyen e CSRF?]]
   * [[SPA logout]]
