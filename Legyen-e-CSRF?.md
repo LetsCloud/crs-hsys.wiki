@@ -60,7 +60,7 @@ Természetesen a kliens oldali GWTP Rest Dispatch kommunikációs könyvtár ren
 <beans:bean id="tokenRepository"
    class="org.springframework.security.web.csrf.CookieCsrfTokenRepository">
    <beans:property name="cookieHttpOnly" value="false" />
-   <beans:property name="headerName" value="**XSRF-TOKEN**" />
+   <beans:property name="headerName" value="XSRF-TOKEN" />
 </beans:bean>
 
 <beans:bean id="csrfSecurityRequestMatcher"
@@ -74,7 +74,7 @@ public class ServiceModule extends AbstractPresenterModule {
    @Override
    protected void configure() {
       RestDispatchAsyncModule.Builder rdapBuilder = new RestDispatchAsyncModule.Builder();
-      install(rdapBuilder.xsrfTokenHeaderName("**XSRF-TOKEN**").core()
+      install(rdapBuilder.xsrfTokenHeaderName("XSRF-TOKEN").core()
          .responseDeserializer(CustomResponseDeserializer.class).build());
       bindConstant().annotatedWith(SecurityCookie.class).to("JSESSIONID");
    }
