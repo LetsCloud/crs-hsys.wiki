@@ -47,7 +47,40 @@ public class CsrfSecurityRequestMatcher implements RequestMatcher {
 }
 ```
 ### SPA alkalmazás REST adatkommunikációjának CSRF védelme
-Természetesen a kliens oldali GWTP Rest Dispatch kommunikációs könyvtár rendelkezik beépített CSRF védelemmel, de mivel  
+Természetesen a kliens oldali GWTP Rest Dispatch kommunikációs könyvtár rendelkezik beépített CSRF védelemmel, de mivel a CSRF-nek is van tbbö megnevezése (pld. XSRF), a HTTP kérés fejlécében tárolt CSRF token paraméter nevének sem egységes a neve. A Spring Security által használt alapértelmezett paraméter név **X-CSRF-TOKEN**, ezzel szemben a GWTP Rest Dispatch **X-CSRF-Token** nevet használ. A játék kedvéért mindkét oldalon megváltoztattam a paraméter neveket.
+
+**Sring Security**
+```XML
+<http>
+   <!-- ... -->
+   <csrf token-repository-ref="tokenRepository"
+      request-matcher-ref="csrfSecurityRequestMatcher" />
+</http>
+
+<beans:bean id="tokenRepository"
+   class="org.springframework.security.web.csrf.CookieCsrfTokenRepository">
+   <beans:property name="cookieHttpOnly" value="false" />
+   <beans:property name="headerName" value="**XSRF-TOKEN**" />
+</beans:bean>
+
+<beans:bean id="csrfSecurityRequestMatcher"
+   class="io.crs.hsys.server.security.CsrfSecurityRequestMatcher" />
+```
+**GWTP Rest Dispatch**
+```java
+public class ServiceModule extends AbstractPresenterModule {
+   private static final Logger logger = Logger.getLogger(ServiceModule.class.getName());
+
+   @Override
+   protected void configure() {
+      RestDispatchAsyncModule.Builder rdapBuilder = new RestDispatchAsyncModule.Builder();
+      install(rdapBuilder.xsrfTokenHeaderName("**XSRF-TOKEN**").core()
+         .responseDeserializer(CustomResponseDeserializer.class).build());
+      bindConstant().annotatedWith(SecurityCookie.class).to("JSESSIONID");
+   }
+   ...
+}
+```
 
  
  
