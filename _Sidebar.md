@@ -1,4 +1,5 @@
 * Home
-  * Szerver oldal
-- Autentikáció
+* Szerver oldal
+  * Autentikáció
 * Kliens oldal
+* Problémák és megoldások
