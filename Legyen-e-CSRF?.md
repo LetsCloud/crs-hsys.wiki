@@ -19,7 +19,7 @@ A CSRF védelem a munkamenet létrehozásakor a szerver által generált és a k
 ```HTML
 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 ```
-> Nem csak a védett, hanem a nyilvános oldalakat (pld. login) is kell CSRF védeni, kivéve a logout. 
+> Nem csak a védett, hanem a nyilvános oldalakat (pld. login) is kell CSRF védeni, kivéve a logout oldal. 
 ### Logout oldal CSRF védelmének mellőzése
 Azonban a logout oldal virtuálisan létezik, nincs HTML nézete, ezért a CSRF token küldése sem építhető be. Így azt mellőzni kell a CSRF token ellenőrzés alkalmával, egyébként logout alkalmával jön a 403-s hiba. Ennek módja a csrfSecurityRequestMatcher alkalmazása
 ```XML
