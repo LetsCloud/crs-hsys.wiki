@@ -6,12 +6,20 @@ A döntés a Spring Security és kliens oldali [GWTP Rest Dispatch](https://dev.
 
 ```XML
 <http>
+   <!-- ... -->
    <csrf />
 </http>
 ```
 REST kommunikációs problémák jelentkeztek.
 
 ### A POST típusú kérések 403-s HTTP hibára futottak szerver oldalon
-A [403-s HTTP hiba](https://en.wikipedia.org/wiki/HTTP_403) azt jelenti, hogy a szerver olvasta a kérést, de valamilyen hiányosság miatt nem teljesíti azt. Jelen esetben a szerver és a kliens oldal közötti CSRF kód meg nem értés okozta a hiányosságot.
+A [403-s HTTP hiba](https://en.wikipedia.org/wiki/HTTP_403) azt jelenti, hogy a szerver olvasta a kérést, de valamilyen hiányosság miatt nem teljesíti azt. Jelen esetben a szerver és a kliens oldal közötti CSRF token meg nem értése okozta a hiányosságot.
+
+A CSRF védelem a munkamenet létrehozásakor a szerver által generált és a kliensek részére megküldött CSRF token a POST, PUT, PATCH és DELETE típusú HTTP kérések fejlécében történő visszaküldésével valósul meg. Ezért először a hagyományos WEB oldalakba építettem a CSRF token visszaküldését biztosító input HTML elemet.
+```HTML
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+```
+
+  
  
 
