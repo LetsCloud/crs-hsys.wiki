@@ -6,4 +6,4 @@
   * [[Legyen e CSRF?]]
   * [[SPA logout]]
   * [[Login után service-worker.js töltődik be]]
-  * [[Devserver auto újraindítása]]
+  * [[Devserver auto újraindítás]]
