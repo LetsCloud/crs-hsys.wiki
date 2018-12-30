@@ -1,4 +1,4 @@
-* Home
-++ Szerver oldal
+  * Home
+    * Szerver oldal
 - Autentikáció
 * Kliens oldal
