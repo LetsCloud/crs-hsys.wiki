@@ -3,6 +3,7 @@
   * Autentikáció
 * Kliens oldal
 * [[FCM integráció]]
+  * [[FCM értesítés típusok]]
 * Problémák és megoldások
   * [[Legyen e CSRF?]]
   * [[SPA logout]]
