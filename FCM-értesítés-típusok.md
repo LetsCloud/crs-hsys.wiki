@@ -8,3 +8,4 @@ Az FCM automatikusan megjeleníti az üzenetet a felhasználó eszközén az alk
 # Data
 Az ügyfél alkalmazás által felhasználandó.
 ## Felhasználási cél
+A kliens alkalmazás felelős az értesítés feldolgozásáért. A Data típusú értesítés csak egyedi kulcs/érték párokkal rendelkezik.
