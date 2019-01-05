@@ -4,6 +4,7 @@
 * Kliens oldal
 * [[FCM integráció]]
   * [[FCM értesítés típusok]]
+  * [[FCM üzenet küldés]]
 * Problémák és megoldások
   * [[Legyen e CSRF?]]
   * [[SPA logout]]
