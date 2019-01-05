@@ -4,6 +4,7 @@
 * Kliens oldal
 * [[FCM integráció]]
   * [[FCM értesítés típusok]]
+  * [[FCM feliratkozás]]
   * [[FCM üzenet küldés]]
 * Problémák és megoldások
   * [[Legyen e CSRF?]]
