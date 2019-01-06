@@ -180,3 +180,14 @@ public class Messaging {
 }
 ```
 # MessagingManager
+A MessagingManager az előzőekben leképezett Firebase API osztályokat felhasználva képez egy kommunikációs felületet, amelyen keresztül az értesítésekkel kapcsolatos összes funkció könnyedén elérhető.
+## useServiceWorker
+A useServiceWorker metódussal a ServiceWorker regsiztráció adható át az FCM-nek. Az FCM a ServiceWorker segítségével továbbítja az értesítéseket az appunknak.
+## requestPermission
+
+## getToken
+
+## onTokenRefresh
+
+## onMessage
+
