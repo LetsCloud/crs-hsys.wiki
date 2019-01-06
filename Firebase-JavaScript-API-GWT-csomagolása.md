@@ -30,6 +30,14 @@ GWT-ben a JsInterop segítségével lehet leképezni a JavaScript osztályt GWT 
 @JsType(isNative = true, namespace = "firebase.app", name = "App")
 public class Firebase {
 
+   /**
+   * Mivel a firebase névtérben található initializeApp metódus a firebase.app 
+   * névtérben található App osztályt adja vissza, ésszerű azt a firebase.app.App 
+   * osztályt leképező osztályban leképezni.
+   *
+   * @param config non-null Object
+   * @return Firebase azaz firebase.app.App 
+   */
    @JsMethod(namespace = "firebase")
    public static native Firebase initializeApp(Config config);
 
