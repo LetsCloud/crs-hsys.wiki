@@ -11,8 +11,11 @@ A **name** paraméterrel pedig az osztály neve határozható meg.
 
 A @JsType annotációval leképezett GWT Java osztály metódus és tulajdonság megnevezések meg kell, hogy egyezzenek a natív JavaScript osztály metódus és tulajdonság nevekkel.
 ## @JsProperty
-A [JsProperty](http://www.gwtproject.org/javadoc/latest/jsinterop/annotations/JsProperty.html) annotációval a natív JavaScript osztály tulajdonságainak jelölésére szolgál.
- 
+A [@JsProperty](http://www.gwtproject.org/javadoc/latest/jsinterop/annotations/JsProperty.html) annotációval a natív JavaScript osztály tulajdonságainak jelölésére szolgál.
+```java
+@JsProperty(namespace = JsPackage.GLOBAL, name = '?')
+```
+A **namespace** és a **name** paraméterek használatával elkerülhető a GWT Java osztályon belüli név ütközés, azaz a **name** paraméterben megadva a JavaScript osztály tulajdonság eredeti nevét, a GWT osztályban eltérő nevet használhatunk. Mivel a natív JavaScript osztály tulajdonságai getterekkel és setterekkel érhetők el GWT Java-ban, a tulajdonság neve elé **get** vagy **set** előtagot kell tenni attól függően, hogy olvasni vagy írni szeretnénk a tulajdonságot. 
 # firebase.app.App
 A [firebase.app](https://firebase.google.com/docs/reference/js/firebase.app) névtér [App](https://firebase.google.com/docs/reference/js/firebase.app.App) osztálya a Firebase szolgáltatásokat inicializálja és teszi elérhetővé.
 GWT-ben a JsInterop segítségével lehet leképezni a JavaScript osztályt GWT Java osztályra. Így a firebase.app.App JavaScript osztály GWT leképezése az io.crs.hsys.client.core.firebase.Firebase osztály.
