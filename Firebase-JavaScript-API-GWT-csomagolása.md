@@ -9,8 +9,10 @@ Az **isNative = true** paraméterrel jelezzük, hogy natív típusról/osztályr
 A **namespace** paraméterrel jelezzük, hogy mely JavaScript névtérben található az osztály.
 A **name** paraméterrel pedig az osztály neve határozható meg.
 
-A 
-A @JsType annotációval leképezett 
+A @JsType annotációval leképezett GWT Java osztály metódus és tulajdonság megnevezések meg kell, hogy egyezzenek a natív JavaScript osztály metódus és tulajdonság nevekkel.
+## @JsProperty
+A [JsProperty](http://www.gwtproject.org/javadoc/latest/jsinterop/annotations/JsProperty.html) annotációval a natív JavaScript osztály tulajdonságainak jelölésére szolgál.
+ 
 # firebase.app.App
 A [firebase.app](https://firebase.google.com/docs/reference/js/firebase.app) névtér [App](https://firebase.google.com/docs/reference/js/firebase.app.App) osztálya a Firebase szolgáltatásokat inicializálja és teszi elérhetővé.
 GWT-ben a JsInterop segítségével lehet leképezni a JavaScript osztályt GWT Java osztályra. Így a firebase.app.App JavaScript osztály GWT leképezése az io.crs.hsys.client.core.firebase.Firebase osztály.
