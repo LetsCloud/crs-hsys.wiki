@@ -21,8 +21,9 @@ A [@JsProperty](http://www.gwtproject.org/javadoc/latest/jsinterop/annotations/J
 ```java
 @JsProperty(namespace = JsPackage.GLOBAL, name = '?')
 ```
-A **namespace** és a **name** paraméterek használatával elkerülhető a GWT Java osztályon belüli név ütközés, azaz a **name** paraméterben megadva a JavaScript osztály tulajdonság eredeti nevét, a GWT osztályban már eltérő tulajdonság nevet használhatunk. Mivel a natív JavaScript osztály tulajdonságai getterekkel és setterekkel érhetők el GWT Java-ban, a tulajdonság neve elé **get** vagy **set** előtagot kell tenni attól függően, hogy olvasni vagy írni szeretnénk a tulajdonságot. 
-# firebase.app.App
+A **namespace** és a **name** paraméterek használatával elkerülhető a GWT Java osztályon belüli név ütközés, azaz a **name** paraméterben megadva a JavaScript osztály tulajdonság eredeti nevét, a GWT osztályban már eltérő tulajdonság nevet használhatunk. Mivel a natív JavaScript osztály tulajdonságai getterekkel és setterekkel érhetők el GWT Java-ban, a tulajdonság neve elé **get** vagy **set** előtagot kell tenni attól függően, hogy olvasni vagy írni szeretnénk a tulajdonságot.
+# Firebase API 
+## firebase.app.App
 A [firebase.app](https://firebase.google.com/docs/reference/js/firebase.app) névtér [App](https://firebase.google.com/docs/reference/js/firebase.app.App) osztálya a Firebase szolgáltatásokat inicializálja és teszi elérhetővé.
 GWT-ben a JsInterop segítségével lehet leképezni a JavaScript osztályt GWT Java osztályra. Így a firebase.app.App JavaScript osztály GWT leképezése az io.crs.hsys.client.core.firebase.Firebase osztály.
 
@@ -59,7 +60,7 @@ public class Firebase {
    public native Messaging messaging();
 }
 ```
-# firebase.messaging.Messaging
+## firebase.messaging.Messaging
 A Messaging osztály tulajdonságai és metódusai a Firebase Cloud Messaging (FCM) funkcióit szolgálja.
 ```java
 @JsType(isNative = true, namespace = "firebase.messaging", name = "Messaging")
@@ -178,3 +179,4 @@ public class Messaging {
    public native void useServiceWorker(ServiceWorkerRegistration registration);
 }
 ```
+# MessagingManager
