@@ -4,7 +4,7 @@
 * Kliens oldal
 * [[FCM integráció]]
   * [[FCM értesítés típusok]]
-  * [[FCM API GWT csomagolása]]
+  * [[Firebase JavaScript API GWT csomagolása]]
   * [[FCM inicializáció]]
   * [[FCM feliratkozás]]
   * [[FCM üzenet küldés]]
